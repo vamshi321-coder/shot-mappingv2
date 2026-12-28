@@ -15,14 +15,15 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - name: Build Debug APK
+      - name: Unzip & Build Debug APK
         run: |
-          if [ -f "RC24ShotAssist_v1.2/settings.gradle.kts" ]; then
-            cd RC24ShotAssist_v1.2
+          if [ -f "RC24-ShotAssist-v1.2-AndroidProject.zip" ]; then
+            unzip -o RC24-ShotAssist-v1.2-AndroidProject.zip
           fi
+          cd RC24ShotAssist_v1.2
           gradle assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/RC24-ShotAssist-v1.2.apk"
       - name: Upload Installable APK
